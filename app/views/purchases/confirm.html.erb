@@ -1,0 +1,50 @@
+<h1>Confirmar datos de la boleta</h1>
+
+<% if flash[:alert] %>
+  <div style="padding:10px; background:#fee; border:1px solid #f99; margin-bottom:10px;">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if flash[:notice] %>
+  <div style="padding:10px; background:#efe; border:1px solid #9f9; margin-bottom:10px;">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<% if @purchase.receipt.attached? %>
+  <p>Archivo: <%= link_to @purchase.receipt.filename, url_for(@purchase.receipt), target: "_blank" %></p>
+<% end %>
+
+<%= form_with model: @purchase, url: save_purchase_path, local: true do |f| %>
+  <div>
+    <%= f.label :store_name, "Tienda" %><br>
+    <%= f.text_field :store_name, value: (@purchase.store_name.presence || "") %>
+  </div>
+
+  <div>
+    <%= f.label :rut, "RUT" %><br>
+    <%= f.text_field :rut, value: (@purchase.rut.presence || "") %>
+  </div>
+
+  <div>
+    <%= f.label :date, "Fecha" %><br>
+    <%= f.date_field :date, value: @purchase.date %>
+  </div>
+
+  <div>
+    <%= f.label :total, "Total" %><br>
+    <%= f.number_field :total, step: 0.01, value: (@purchase.total || nil) %>
+  </div>
+
+  <hr>
+  <h3>Ítems</h3>
+  <textarea name="purchase[items_json]" rows="8" style="width:100%;"><%= JSON.pretty_generate(@purchase.items || []) %></textarea>
+
+  <% if @purchase.receipt.attached? %>
+    <%= hidden_field_tag "purchase[receipt]", @purchase.receipt.blob.signed_id %>
+  <% end %>
+
+  <br><br>
+  <%= f.submit "Guardar en PostgreSQL" %>
+<% end %>

@@ -1,0 +1,13 @@
+<h1>Subir Boleta</h1>
+
+<%= form_with model: @purchase, url: purchases_path, local: true, html: { multipart: true } do |f| %>
+  <div>
+    <%= f.label :receipt, "Archivo de boleta (PDF/JPG/PNG)" %><br>
+    <%= f.file_field :receipt, accept: ".pdf,image/*" %>
+  </div>
+  <br>
+  <%= f.submit "Procesar con OCR + IA" %>
+<% end %>
+
+<br>
+<%= link_to "Ver boletas registradas", purchases_path %>

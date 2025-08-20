@@ -1,0 +1,23 @@
+services:
+  web:
+    build: .
+    container_name: rails_ocr_app
+    ports:
+      - "3000:3000"
+    environment:
+      RAILS_ENV: development
+      # DB: PostgreSQL 17 local (Windows)
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      GEMINI_API_KEY: ${GEMINI_API_KEY}
+    volumes:
+      - .:/app:cached
+      - bundle_cache:/usr/local/bundle
+    tty: true
+    stdin_open: true
+volumes:
+  bundle_cache:

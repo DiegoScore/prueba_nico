@@ -1,0 +1,33 @@
+<h1>Boletas Registradas</h1>
+
+<table border="1" cellpadding="6">
+  <thead>
+  <tr>
+    <th>Tienda</th>
+    <th>RUT</th>
+    <th>Fecha</th>
+    <th>Total</th>
+    <th>Archivo</th>
+  </tr>
+  </thead>
+  <tbody>
+  <% Array(@purchases).each do |p| %>
+    <tr>
+      <td><%= p.store_name.presence || "—" %></td>
+      <td><%= p.rut.presence || "—" %></td>
+      <td><%= p.date || "—" %></td>
+      <td><%= p.total ? number_with_precision(p.total, precision: 2) : "—" %></td>
+      <td>
+        <% if p.receipt.attached? %>
+          <%= link_to "Ver archivo", url_for(p.receipt), target: "_blank" %>
+        <% else %>
+          —
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<br>
+<%= link_to "Subir nueva boleta", new_purchase_path %>
